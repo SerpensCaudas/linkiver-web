@@ -1,0 +1,69 @@
+{
+  "guncelleme": "2026-12",
+  "kategoriler": [
+    {
+      "id": "kiyafet",
+      "ad": "Kıyafet",
+      "grup": "Giyim",
+      "gorsel": "kiyafet.svg",
+      "aciklama": "Viral ceketten günlük tişörte kadar üst ve alt giyim.",
+      "ornekler": ["Deri ceket", "Elbise", "Oversize gömlek", "Kargo pantolon"]
+    },
+    {
+      "id": "ayakkabi",
+      "ad": "Ayakkabı",
+      "grup": "Giyim",
+      "gorsel": "ayakkabi.svg",
+      "aciklama": "Sneaker, bot ve topuklularda benzer tasarımlar.",
+      "ornekler": ["Sneaker", "Bot", "Babet", "Loafer"]
+    },
+    {
+      "id": "canta",
+      "ad": "Çanta",
+      "grup": "Aksesuar",
+      "gorsel": "canta.svg",
+      "aciklama": "Boyut ve malzemesine göre benzer çantalar.",
+      "ornekler": ["Omuz çantası", "Baget çanta", "Sırt çantası", "Clutch"]
+    },
+    {
+      "id": "saat",
+      "ad": "Saat",
+      "grup": "Aksesuar",
+      "gorsel": "saat.svg",
+      "aciklama": "Kadran, kasa ve kordonu benzeyen saatler.",
+      "ornekler": ["Analog saat", "Dijital saat", "Çelik kordon", "Deri kordon"]
+    },
+    {
+      "id": "taki",
+      "ad": "Takı",
+      "grup": "Aksesuar",
+      "gorsel": "taki.svg",
+      "aciklama": "Kolye, küpe, yüzük ve bileklikte benzer modeller.",
+      "ornekler": ["Kolye", "Halka küpe", "Yüzük", "Bileklik"]
+    },
+    {
+      "id": "gozluk",
+      "ad": "Güneş gözlüğü",
+      "grup": "Aksesuar",
+      "gorsel": "gozluk.svg",
+      "aciklama": "Çerçeve şekli ve camı benzeyen gözlükler.",
+      "ornekler": ["Cat eye", "Aviator", "Oval çerçeve"]
+    },
+    {
+      "id": "sapka",
+      "ad": "Şapka ve bere",
+      "grup": "Aksesuar",
+      "gorsel": "sapka.svg",
+      "aciklama": "Kep, bucket ve berelerde benzer stiller.",
+      "ornekler": ["Kep", "Bucket şapka", "Bere"]
+    },
+    {
+      "id": "esofman",
+      "ad": "Spor giyim",
+      "grup": "Giyim",
+      "gorsel": "spor.svg",
+      "aciklama": "Eşofman, tayt ve sweatshirt gibi rahat parçalar.",
+      "ornekler": ["Eşofman takımı", "Tayt", "Sweatshirt"]
+    }
+  ]
+}
