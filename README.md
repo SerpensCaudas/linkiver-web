@@ -23,6 +23,20 @@ images/              SVG çizimler (projeye özel)
 favicon.svg
 ```
 
+## İletişim formu nasıl çalışır?
+
+Form mesajı e-posta uygulamasını açmadan doğrudan bize iletir:
+
+1. JavaScript alanları kontrol eder (ad, e-posta, konu, mesaj uzunluğu, robot doğrulaması).
+2. Mesaj `fetch` ile [Web3Forms](https://web3forms.com) servisine JSON olarak gönderilir; servis mesajı iletisim@linkiver.com adresine yollar.
+3. Gönderim sırasında düğme "Gönderiliyor..." olur; sonuç (başarılı ya da hata) formun altında gösterilir.
+
+Spam koruması:
+- **hCaptcha:** "Ben bir insanım" kutusu işaretlenmeden form gönderilmez.
+- **Gizli tuzak alanı (honeypot):** insanlar görmez, botlar doldurur; dolu gelen mesajlar reddedilir.
+
+`script.js` içindeki `WEB3FORMS_KEY` gizli bir şifre değildir; yalnızca mesajların hangi adrese gideceğini belirler, sitede görünmesi normaldir.
+
 ## Çalıştırma
 
 `fetch` tarayıcıda `file://` ile açılan dosyalarda çalışmaz. Klasörde yerel sunucu başlatın:
@@ -48,7 +62,7 @@ Sonra tarayıcıda `http://localhost:8000` adresini açın.
 | DOM / event | Hamburger menü, filtre düğmeleri, arama, "ilgileniyorum", karakter sayacı |
 | Form doğrulama | Ad, e-posta (regex), konu seçimi, mesaj uzunluğu; hatalar alanın altında |
 | Dizi / nesne işleme | Kategoriler dizisi `filter` ile süzülür; `for` döngüsüyle örnek parça sayısı hesaplanır |
-| Fetch + JSON | `data/kategoriler.json`, hata olursa mesaj ve "Tekrar dene" düğmesi |
+| Fetch + JSON | `data/kategoriler.json`, hata olursa mesaj ve "Tekrar dene" düğmesi; iletişim formu `fetch` ile POST isteği gönderir |
 | Local Storage | İlgilenilen kategoriler `localStorage`'da saklanır |
-| Güvenlik | Kullanıcı girdisi `textContent` ile yazılır, `trim` ve uzunluk sınırı, kodda gizli bilgi yok |
+| Güvenlik | Kullanıcı girdisi `textContent` ile yazılır, `trim` ve uzunluk sınırı, hCaptcha ve gizli tuzak alanıyla spam koruması, kodda gizli bilgi yok |
 | Erişilebilirlik | `label`, `aria-live` mesajları, `aria-expanded`, `aria-pressed`, klavye odak çerçeveleri |

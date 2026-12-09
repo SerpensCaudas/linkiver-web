@@ -229,7 +229,10 @@ function initCategories() {
   loadCategories();
 }
 
-/* ---------- 3) İletişim formu: doğrulama + karakter sayacı + mailto ---------- */
+/* ---------- 3) İletişim formu: doğrulama + karakter sayacı + gönderme ---------- */
+// Web3Forms erişim anahtarı (gizli değildir, sitede görünmesi normaldir)
+const WEB3FORMS_KEY = "63670b83-d4cc-4f2b-a784-49b4f91916ee";
+
 function initContact() {
   const form = document.getElementById("contact-form");
   const nameInput = document.getElementById("c-name");
@@ -269,20 +272,63 @@ function initContact() {
     else if (message.length > MAX) { setFieldError(messageInput, "Mesaj en fazla " + MAX + " karakter olabilir."); errors++; }
     else { setFieldError(messageInput, ""); }
 
+    // Robot doğrulaması yapıldı mı? (hCaptcha işaretlenince bu alan dolar)
+    const captchaField = form.querySelector("[name='h-captcha-response']");
+    const captcha = captchaField ? captchaField.value : "";
+    const captchaError = document.getElementById("captcha-error");
+    if (captcha === "") { captchaError.textContent = "Robot olmadığını doğrula."; errors++; }
+    else { captchaError.textContent = ""; }
+
     if (errors > 0) {
       showResult(result, errors + " alanı düzeltmen gerekiyor.", false);
       return;
     }
 
-    // Sunucu yok: e-posta programında hazır taslak açılır
-    const subject = "[" + topic + "] " + name;
-    const body = message + "\n\n" + name + " (" + email + ")";
-    const link = "mailto:iletisim@linkiver.com?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-
-    showResult(result, "E-posta uygulaman açılıyor. Açılmazsa iletisim@linkiver.com adresine doğrudan yazabilirsin.", true);
-    window.location.href = link;
+    // Mesaj Web3Forms servisine gönderilir, oradan bizim e-posta kutumuza düşer
+    sendMessage({
+      access_key: WEB3FORMS_KEY,
+      subject: "linkiver iletişim: " + topic,
+      from_name: "linkiver.com",
+      name: name,
+      email: email,
+      topic: topic,
+      message: message,
+      botcheck: form.querySelector("[name=botcheck]").checked,
+      "h-captcha-response": captcha
+    });
   });
+
+  // Fetch ile gönderme + hata yönetimi
+  function sendMessage(data) {
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
+    button.textContent = "Gönderiliyor...";
+
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (json) {
+        if (json.success) {
+          showResult(result, "Mesajın bize ulaştı, teşekkürler! En kısa sürede dönüş yapacağız.", true);
+          form.reset();
+          charCount.textContent = "0 / " + MAX;
+        } else {
+          throw new Error(json.message);
+        }
+      })
+      .catch(function () {
+        showResult(result, "Mesaj gönderilemedi. Biraz sonra tekrar dene ya da iletisim@linkiver.com adresine yaz.", false);
+      })
+      .finally(function () {
+        // Doğrulama tek kullanımlık: her gönderimden sonra sıfırlanır
+        if (window.hcaptcha) { window.hcaptcha.reset(); }
+        button.disabled = false;
+        button.textContent = "Mesajı gönder";
+      });
+  }
 }
 
 /* ---------- Sayfaya göre çalıştır ---------- */
