@@ -69,125 +69,7 @@ function initNav() {
   }
 }
 
-/* ---------- 2) Ana sayfa: bekleme listesi formu ---------- */
-function initWaitlist() {
-  const form = document.getElementById("waitlist-form");
-  const nameInput = document.getElementById("wl-name");
-  const emailInput = document.getElementById("wl-email");
-  const categoryInput = document.getElementById("wl-category");
-  const consentInput = document.getElementById("wl-consent");
-  const consentError = document.getElementById("wl-consent-error");
-  const result = document.getElementById("waitlist-result");
-  const counter = document.getElementById("wl-count");
-
-  // Yazılan taslak sekme kapanana kadar sessionStorage'da kalır
-  const draft = JSON.parse(sessionStorage.getItem("linkiver-waitlist-draft") || "{}");
-  nameInput.value = draft.name || "";
-  emailInput.value = draft.email || "";
-  categoryInput.value = draft.category || "";
-
-  function saveDraft() {
-    const data = {
-      name: nameInput.value,
-      email: emailInput.value,
-      category: categoryInput.value
-    };
-    sessionStorage.setItem("linkiver-waitlist-draft", JSON.stringify(data));
-  }
-
-  [nameInput, emailInput, categoryInput].forEach(function (input) {
-    input.addEventListener("input", saveDraft);
-  });
-
-  // Bu cihazda kaç kayıt olduğunu göster
-  function updateCounter() {
-    const list = readStorage("linkiver-waitlist", []);
-    counter.textContent = list.length;
-  }
-  updateCounter();
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault(); // sayfa yenilenmesin
-
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim().toLowerCase();
-    const category = categoryInput.value;
-    let isValid = true;
-
-    // Ad kontrolü
-    if (name.length < 2) {
-      setFieldError(nameInput, "Adını en az 2 harf olacak şekilde yaz.");
-      isValid = false;
-    } else if (name.length > 50) {
-      setFieldError(nameInput, "Ad en fazla 50 karakter olabilir.");
-      isValid = false;
-    } else {
-      setFieldError(nameInput, "");
-    }
-
-    // E-posta kontrolü
-    if (email === "") {
-      setFieldError(emailInput, "E-posta adresini yaz.");
-      isValid = false;
-    } else if (!isValidEmail(email)) {
-      setFieldError(emailInput, "Geçerli bir e-posta yaz (örnek: ad@mail.com).");
-      isValid = false;
-    } else {
-      setFieldError(emailInput, "");
-    }
-
-    // Kategori kontrolü
-    if (category === "") {
-      setFieldError(categoryInput, "En çok ilgilendiğin kategoriyi seç.");
-      isValid = false;
-    } else {
-      setFieldError(categoryInput, "");
-    }
-
-    // Onay kutusu kontrolü
-    if (!consentInput.checked) {
-      consentError.textContent = "Devam etmek için onay kutusunu işaretle.";
-      isValid = false;
-    } else {
-      consentError.textContent = "";
-    }
-
-    if (!isValid) {
-      showResult(result, "Formda düzeltilmesi gereken alanlar var.", false);
-      return;
-    }
-
-    // Aynı e-posta daha önce eklendi mi? (dizi + döngü)
-    const list = readStorage("linkiver-waitlist", []);
-    let alreadyExists = false;
-    for (let i = 0; i < list.length; i++) {
-      if (list[i].email === email) {
-        alreadyExists = true;
-        break;
-      }
-    }
-
-    if (alreadyExists) {
-      showResult(result, "Bu e-posta zaten listede.", false);
-      return;
-    }
-
-    list.push({ name: name, email: email, category: category, date: new Date().toISOString() });
-    writeStorage("linkiver-waitlist", list);
-    sessionStorage.removeItem("linkiver-waitlist-draft");
-    form.reset();
-    updateCounter();
-
-    showResult(
-      result,
-      "Teşekkürler " + name + "! Kaydın şimdilik bu cihazda tutuldu. Site açılınca duyuracağız; " +
-        "acil bir şey için iletisim@linkiver.com adresine yazabilirsin.",
-      true
-    );
-  });
-}
-
-/* ---------- 3) Kategoriler sayfası: Fetch + JSON + filtre ---------- */
+/* ---------- 2) Kategoriler sayfası: Fetch + JSON + filtre ---------- */
 function initCategories() {
   const grid = document.getElementById("cat-grid");
   const status = document.getElementById("cat-status");
@@ -196,6 +78,7 @@ function initCategories() {
   const totalBox = document.getElementById("stat-total");
   const shownBox = document.getElementById("stat-shown");
   const likedBox = document.getElementById("stat-liked");
+  const itemsBox = document.getElementById("stat-items");
 
   let categories = [];          // JSON'dan gelen kategori nesneleri
   let activeGroup = "hepsi";    // seçili filtre
@@ -280,9 +163,16 @@ function initCategories() {
       grid.appendChild(createCard(cat));
     });
 
+    // Görünen kategorilerdeki örnek parça sayısını for döngüsüyle topla
+    let itemCount = 0;
+    for (let i = 0; i < visible.length; i++) {
+      itemCount += visible[i].ornekler.length;
+    }
+
     // Özet sayıları (hesaplama)
     totalBox.textContent = categories.length;
     shownBox.textContent = visible.length;
+    itemsBox.textContent = itemCount;
     likedBox.textContent = liked.length;
 
     if (visible.length === 0) {
@@ -339,7 +229,7 @@ function initCategories() {
   loadCategories();
 }
 
-/* ---------- 4) İletişim formu: doğrulama + karakter sayacı + mailto ---------- */
+/* ---------- 3) İletişim formu: doğrulama + karakter sayacı + mailto ---------- */
 function initContact() {
   const form = document.getElementById("contact-form");
   const nameInput = document.getElementById("c-name");
@@ -401,9 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const page = document.body.dataset.page;
 
-  if (page === "home") {
-    initWaitlist();
-  } else if (page === "categories") {
+  if (page === "categories") {
     initCategories();
   } else if (page === "contact") {
     initContact();
