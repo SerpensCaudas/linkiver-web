@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kategoriler | linkiver</title>
+  <meta name="description" content="linkiver açıldığında hangi parçaların benzerini bulabileceksin: kıyafet, ayakkabı, çanta, saat, takı ve aksesuar.">
+  <meta name="theme-color" content="#faf5f1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="categories">
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">link<i>iver</i></a>
+      <nav id="main-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="kategoriler.html" aria-current="page">Kategoriler</a></li>
+          <li><a href="iletisim.html">Hakkında ve iletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Koyu temaya geç">☾</button>
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="Menüyü aç" aria-controls="main-nav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="cat-title">
+      <div class="container">
+        <h1 class="section-title" id="cat-title">Neleri bulabileceksin?</h1>
+        <p class="section-lead">Açılışta desteklenecek kategoriler. İlgilendiklerini işaretle; seçimin bu tarayıcıda saklanır, geri geldiğinde yerinde durur.</p>
+
+        <div class="toolbar">
+          <button type="button" class="filter-btn active" data-group="hepsi" aria-pressed="true">Hepsi</button>
+          <button type="button" class="filter-btn" data-group="Giyim" aria-pressed="false">Giyim</button>
+          <button type="button" class="filter-btn" data-group="Aksesuar" aria-pressed="false">Aksesuar</button>
+          <button type="button" class="filter-btn" data-group="ilgilendiklerim" aria-pressed="false">♥ İlgilendiklerim</button>
+          <div class="field" id="search-field">
+            <label for="search" class="hint">Kategori veya parça ara</label>
+            <input type="search" id="search" placeholder="ör. sneaker, kolye" maxlength="40">
+          </div>
+        </div>
+
+        <div class="summary" aria-live="polite">
+          <span class="stat"><b id="stat-shown">0</b>gösteriliyor</span>
+          <span class="stat"><b id="stat-total">0</b>toplam kategori</span>
+          <span class="stat"><b id="stat-liked">0</b>ilgilendiğin</span>
+        </div>
+
+        <p id="cat-status" role="status"></p>
+        <div class="cards" id="cat-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year">2026</span> linkiver · Bir öğrenci girişimi</span>
+      <a href="mailto:iletisim@linkiver.com">iletisim@linkiver.com</a>
+    </div>
+  </footer>
+</body>
+</html>

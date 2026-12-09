@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>linkiver | Gördüğün parçayı bul</title>
+  <meta name="description" content="Ekran görüntüsünü yükle; aynısını, uygun fiyatlı benzerlerini ve ikinci elde olanları bul. Çok yakında.">
+  <meta property="og:title" content="linkiver | Gördüğün parçayı bul">
+  <meta property="og:description" content="Ekran görüntüsünü yükle, aynısını ve uygun fiyatlı benzerlerini bul. Çok yakında.">
+  <meta property="og:url" content="https://linkiver.com">
+  <meta name="theme-color" content="#faf5f1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">link<i>iver</i></a>
+      <nav id="main-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Ana sayfa</a></li>
+          <li><a href="kategoriler.html">Kategoriler</a></li>
+          <li><a href="iletisim.html">Hakkında ve iletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Koyu temaya geç">☾</button>
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="Menüyü aç" aria-controls="main-nav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Üst bölüm -->
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <span class="badge"><span class="dot" aria-hidden="true"></span><span>Çok yakında</span></span>
+        <p class="kicker">Ekran görüntüsünden mağazaya</p>
+        <h1 id="hero-title">Gördüğün<br>parçayı <em>bul.</em></h1>
+      </div>
+      <div class="hero-side">
+        <p>TikTok'ta, Instagram'da gözüne takılan parçanın <strong>aynısı</strong>, <strong>uygun fiyatlı benzerleri</strong> ve <strong>ikinci elde olanları</strong> tek yerde.</p>
+        <ul class="tags" aria-label="Kategoriler">
+          <li>Kıyafet</li><li>Ayakkabı</li><li>Çanta</li><li>Saat</li><li>Takı</li><li>Aksesuar</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Nasıl çalışır -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section-title" id="how-title">Nasıl çalışacak?</h2>
+        <p class="section-lead">Üç adımda, uygulama indirmeden.</p>
+        <div class="cards">
+          <article class="card">
+            <img src="images/adim-1.svg" alt="Telefon ekranında ekran görüntüsü alındığını gösteren çizim" width="56" height="56">
+            <span class="step-no">1. adım</span>
+            <h3>Ekran görüntüsü al</h3>
+            <p>TikTok veya Instagram'da beğendiğin parçayı yakala.</p>
+          </article>
+          <article class="card">
+            <img src="images/adim-2.svg" alt="Büyüteç ile görselin içinde arama yapıldığını gösteren çizim" width="56" height="56">
+            <span class="step-no">2. adım</span>
+            <h3>linkiver'a yükle</h3>
+            <p>Parçayı seç; aynısını ve uygun fiyatlı benzerlerini bulalım.</p>
+          </article>
+          <article class="card">
+            <img src="images/adim-3.svg" alt="Alışveriş çantası ve fiyat etiketini gösteren çizim" width="56" height="56">
+            <span class="step-no">3. adım</span>
+            <h3>Mağazaya git</h3>
+            <p>Fiyatları karşılaştır, en uygununu seç.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bekleme listesi formu -->
+    <section class="section" aria-labelledby="waitlist-title">
+      <div class="container">
+        <h2 class="section-title" id="waitlist-title">Açılınca ilk sen haberdar ol</h2>
+        <p class="section-lead">Bekleme listesine katıl. Bu cihazdan <b id="wl-count">0</b> kişi kaydoldu.</p>
+
+        <form id="waitlist-form" class="form-box" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="wl-name">Adın</label>
+              <input type="text" id="wl-name" name="name" maxlength="50" autocomplete="given-name">
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="wl-email">E-posta</label>
+              <input type="email" id="wl-email" name="email" maxlength="100" autocomplete="email">
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wl-category">En çok ne arıyorsun?</label>
+            <select id="wl-category" name="category">
+              <option value="">Seç...</option>
+              <option value="Kıyafet">Kıyafet</option>
+              <option value="Ayakkabı">Ayakkabı</option>
+              <option value="Çanta">Çanta</option>
+              <option value="Saat">Saat</option>
+              <option value="Takı">Takı</option>
+              <option value="Aksesuar">Aksesuar</option>
+            </select>
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label class="check" for="wl-consent">
+              <input type="checkbox" id="wl-consent" name="consent">
+              <span>Site açıldığında bana e-posta ile haber verilmesini kabul ediyorum.</span>
+            </label>
+            <span class="error-msg" id="wl-consent-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn">Listeye katıl</button>
+          <div id="waitlist-result" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year">2026</span> linkiver · Bir öğrenci girişimi</span>
+      <a href="mailto:iletisim@linkiver.com">iletisim@linkiver.com</a>
+    </div>
+  </footer>
+</body>
+</html>
