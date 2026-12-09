@@ -51,33 +51,7 @@ function writeStorage(key, value) {
   }
 }
 
-/* ---------- 1) Tema (açık / koyu) - localStorage ---------- */
-function initTheme() {
-  const button = document.getElementById("theme-toggle");
-  let theme = readStorage("linkiver-theme", "light");
-
-  function applyTheme() {
-    if (theme === "dark") {
-      document.body.setAttribute("data-theme", "dark");
-      button.textContent = "☀";
-      button.setAttribute("aria-label", "Açık temaya geç");
-    } else {
-      document.body.removeAttribute("data-theme");
-      button.textContent = "☾";
-      button.setAttribute("aria-label", "Koyu temaya geç");
-    }
-  }
-
-  applyTheme();
-
-  button.addEventListener("click", function () {
-    theme = theme === "dark" ? "light" : "dark";
-    writeStorage("linkiver-theme", theme);
-    applyTheme();
-  });
-}
-
-/* ---------- 2) Mobil menü (hamburger) ---------- */
+/* ---------- 1) Mobil menü (hamburger) ---------- */
 function initNav() {
   const toggle = document.getElementById("menu-toggle");
   const nav = document.getElementById("main-nav");
@@ -95,7 +69,7 @@ function initNav() {
   }
 }
 
-/* ---------- 3) Ana sayfa: bekleme listesi formu ---------- */
+/* ---------- 2) Ana sayfa: bekleme listesi formu ---------- */
 function initWaitlist() {
   const form = document.getElementById("waitlist-form");
   const nameInput = document.getElementById("wl-name");
@@ -213,7 +187,7 @@ function initWaitlist() {
   });
 }
 
-/* ---------- 4) Kategoriler sayfası: Fetch + JSON + filtre ---------- */
+/* ---------- 3) Kategoriler sayfası: Fetch + JSON + filtre ---------- */
 function initCategories() {
   const grid = document.getElementById("cat-grid");
   const status = document.getElementById("cat-status");
@@ -365,7 +339,7 @@ function initCategories() {
   loadCategories();
 }
 
-/* ---------- 5) İletişim formu: doğrulama + karakter sayacı + mailto ---------- */
+/* ---------- 4) İletişim formu: doğrulama + karakter sayacı + mailto ---------- */
 function initContact() {
   const form = document.getElementById("contact-form");
   const nameInput = document.getElementById("c-name");
@@ -423,7 +397,6 @@ function initContact() {
 
 /* ---------- Sayfaya göre çalıştır ---------- */
 document.addEventListener("DOMContentLoaded", function () {
-  initTheme();
   initNav();
 
   const page = document.body.dataset.page;

@@ -19,17 +19,6 @@
   --serif: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
 }
 
-/* Koyu tema: JS body'ye data-theme="dark" ekleyince devreye girer */
-[data-theme="dark"] {
-  --bg: #140c24;
-  --card: #1f1536;
-  --ink: #f6f2ff;
-  --muted: #b9aed3;
-  --line: #34284f;
-  --soft: #3b1a55;
-  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-}
-
 /* ---- Temel (element seçicileri) ---- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -114,9 +103,8 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
 
 #main-nav a:hover { color: var(--ink); background: var(--card); }
 
-/* Aktif sayfa linki */
-#main-nav a[aria-current="page"] { color: #fff; background: var(--ink); }
-[data-theme="dark"] #main-nav a[aria-current="page"] { color: var(--bg); }
+/* Aktif sayfa linki: pembe yazı + beyaz zemin */
+#main-nav a[aria-current="page"] { color: var(--pink); background: var(--card); border: 1px solid var(--line); }
 
 .header-actions { display: flex; align-items: center; gap: 8px; }
 
@@ -217,8 +205,6 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
   border: 1.5px solid var(--ink);
   transition: transform 0.15s, background 0.2s;
 }
-
-[data-theme="dark"] .btn { color: var(--bg); }
 
 .btn:hover { transform: translateY(-2px); background: var(--pink); border-color: var(--pink); color: #fff; }
 

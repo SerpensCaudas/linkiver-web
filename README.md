@@ -45,11 +45,11 @@ Sonra tarayıcıda `http://localhost:8000` adresini açın.
 | External CSS | `style.css`: element/class/id seçicileri, değişkenler, box model, border-radius, box-shadow |
 | Flexbox + media query | Kartlar, menü, form satırları; `@media (max-width: 760px)` ve `480px` |
 | JS temelleri | `script.js`: `let/const`, `if/else`, `for` ve `forEach` döngüleri, fonksiyonlar |
-| DOM / event | Hamburger menü, tema düğmesi, filtre düğmeleri, arama, "ilgileniyorum", karakter sayacı |
+| DOM / event | Hamburger menü, filtre düğmeleri, arama, "ilgileniyorum", karakter sayacı |
 | Form doğrulama | Ad, e-posta (regex), seçim, onay kutusu, mesaj uzunluğu; hatalar alanın altında |
 | Dizi / nesne işleme | Kategoriler dizisi `filter` ile süzülür, sayılar hesaplanır; bekleme listesinde döngüyle tekrar kontrolü |
 | Fetch + JSON | `data/kategoriler.json`, hata olursa mesaj ve "Tekrar dene" düğmesi |
-| Local / Session Storage | Tema ve ilgilenilen kategoriler `localStorage`'da, form taslağı `sessionStorage`'da |
+| Local / Session Storage | İlgilenilen kategoriler ve bekleme listesi `localStorage`'da, form taslağı `sessionStorage`'da |
 | Güvenlik | Kullanıcı girdisi `textContent` ile yazılır, `trim` ve uzunluk sınırı, kodda gizli bilgi yok |
 | Erişilebilirlik | `label`, `aria-live` mesajları, `aria-expanded`, `aria-pressed`, klavye odak çerçeveleri |
 
