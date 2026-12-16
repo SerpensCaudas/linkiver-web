@@ -37,6 +37,10 @@ Spam koruması:
 
 `script.js` içindeki `WEB3FORMS_KEY` gizli bir şifre değildir; yalnızca mesajların hangi adrese gideceğini belirler, sitede görünmesi normaldir.
 
+## Sonraki aşama (örnek)
+
+`ornek-api/` klasöründe yapay zekalı arama için örnek kodlar var (FastAPI arka uç, Cloudflare Function alternatifi, ön yüz). Henüz test edilmedi; ayrıntılar klasörün README'sinde.
+
 ## Çalıştırma
 
 `fetch` tarayıcıda `file://` ile açılan dosyalarda çalışmaz. Klasörde yerel sunucu başlatın:
